@@ -1,9 +1,66 @@
-@import 'tailwindcss';
+:root{--ink:#111111;--paper:#FFFFFF;--mist:#F4F4F2;--line:#DDDDD8;--slate:#55555A;--wa:#126B3F}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Source Sans 3",system-ui,sans-serif;font-size:17px;line-height:1.5}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--wa);outline-offset:3px}
+h1,h2,h3,.name{font-family:"Playfair Display",Georgia,serif}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.1;margin:0}
+h2{font-size:clamp(28px,4vw,36px);margin:0 0 20px}
+h3{margin:12px 0 0;font-size:21px}
+.page{min-height:100vh;display:flex;flex-direction:column}
+main{flex:1}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding-left:24px;padding-right:24px}
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
+/* Logo and photo placeholders */
+.box{display:flex;align-items:center;justify-content:center;background:var(--mist);border:2px dashed #77777C;color:var(--slate);font-weight:700;letter-spacing:.1em}
+.logo-s{width:64px;height:56px;font-size:12px}
+.logo-l{width:100%;max-width:440px;aspect-ratio:8/7;justify-self:center;font-size:28px}
+.photo{aspect-ratio:1/1;font-size:13px}
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+/* Navbar */
+header{border-bottom:1px solid var(--ink)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.name{font-size:24px;font-weight:700}
+nav{display:flex;flex-wrap:wrap;gap:24px;font-weight:600}
+nav a{padding:10px 0;text-decoration:none;border-bottom:2px solid transparent}
+nav a:hover,nav a.on{border-bottom-color:var(--ink)}
+
+/* Landing page */
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;padding-top:72px;padding-bottom:72px}
+.lead{font-size:20px;color:var(--slate)}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.band{background:var(--mist);padding:64px 0}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.card{background:var(--paper);border:1px solid var(--line);padding:14px}
+.card p{margin:4px 0 8px;color:var(--slate)}
+.badge{display:inline-block;padding:2px 10px;font-size:14px;font-weight:700}
+.badge.ok{background:#E3F1E8;color:#0F5A35}
+.badge.low{background:#FBEFD5;color:#6E4A00}
+.badge.out{background:#EDEDEB;color:#444448}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding-top:72px;padding-bottom:72px}
+.panel{border-top:3px solid var(--ink);padding-top:24px}
+.panel p{color:var(--slate)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 24px;font:inherit;font-weight:700;text-decoration:none;border:2px solid var(--ink);border-radius:2px;cursor:pointer;background:var(--paper);color:var(--ink)}
+.btn.solid{background:var(--ink);color:#fff}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:#fff}
+.btn.line:hover{background:var(--ink);color:#fff}
+
+footer{background:var(--ink);color:#fff;padding:36px 0}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+/* "Open WhatsApp?" popup */
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.6)}
+.modal.open{display:flex}
+.sheet{width:min(420px,100%);background:var(--paper);padding:28px;display:flex;flex-direction:column;gap:12px}
+.sheet h3,.sheet p{margin:0}
+
+@media (max-width:900px){
+  .hero,.split{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+@media (max-width:520px){.grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
