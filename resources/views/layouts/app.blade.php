@@ -18,10 +18,20 @@
         <span class="name">Crystal</span>
       </a>
       <nav aria-label="Menu utama">
-        <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'on' : '' }}">Beranda</a>
-        <a href="{{ route('products.index') }}" class="{{ request()->routeIs('products.*') ? 'on' : '' }}">Produk</a>
-        <a href="{{ route('home') }}#pemasok">Pemasok</a>
-        <a href="{{ route('home') }}#karier">Karier</a>
+        @auth
+          <a href="{{ route('home') }}">Lihat situs</a>
+          <a href="{{ route('admin.suppliers.index') }}" class="{{ request()->routeIs('admin.suppliers.*') ? 'on' : '' }}">Pemasok</a>
+          <a href="{{ route('admin.employees.index') }}" class="{{ request()->routeIs('admin.employees.*') ? 'on' : '' }}">Karyawan</a>
+          <form method="POST" action="{{ route('logout') }}">
+            @csrf
+            <button class="navbtn" type="submit">Keluar</button>
+          </form>
+        @else
+          <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'on' : '' }}">Beranda</a>
+          <a href="{{ route('products.index') }}" class="{{ request()->routeIs('products.*') ? 'on' : '' }}">Produk</a>
+          <a href="{{ route('home') }}#pemasok">Pemasok</a>
+          <a href="{{ route('home') }}#karier">Karier</a>
+        @endauth
       </nav>
     </div>
   </header>
@@ -34,6 +44,7 @@
     <div class="wrap foot">
       <span class="name">Crystal</span>
       <span>[Alamat toko] · [Jam buka] · [Nomor WhatsApp]</span>
+      @guest <a href="{{ route('login') }}">Masuk admin</a> @endguest
     </div>
   </footer>
 </div>
