@@ -38,8 +38,8 @@
   </div>
   <div class="panel" id="karier">
     <h2>Bergabung bersama kami</h2>
-    <p>Halaman lowongan sedang disiapkan. Untuk sementara, tanyakan lowongan lewat WhatsApp.</p>
-    <a class="btn line" data-wa="Halo Crystal, apakah ada lowongan?" href="#">Tanya lowongan</a>
+    <p>Lihat lowongan yang tersedia dan kirim CV Anda. Tidak perlu membuat akun.</p>
+    <a class="btn line" href="{{ route('careers') }}">Lihat lowongan</a>
   </div>
 </section>
 @endsection

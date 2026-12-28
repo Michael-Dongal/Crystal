@@ -116,3 +116,9 @@ nav form{margin:0}
 .acts .btn{min-height:44px;padding:6px 14px}
 .thumb{width:56px;height:56px;object-fit:cover;display:flex;font-size:11px}
 .btn.danger{border-color:#A12622;color:#A12622}
+
+/* ---- Careers ---- */
+.careers{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.vacancy{margin-top:24px}
+.tbl select{font:inherit;min-height:44px;padding:6px 8px}
+@media (max-width:900px){.careers{grid-template-columns:1fr}}
