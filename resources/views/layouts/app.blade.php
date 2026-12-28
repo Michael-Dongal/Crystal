@@ -20,6 +20,7 @@
       <nav aria-label="Menu utama">
         @auth
           <a href="{{ route('home') }}">Lihat situs</a>
+          <a href="{{ route('admin.products.index') }}">Produk</a>
           <a href="{{ route('admin.suppliers.index') }}" class="{{ request()->routeIs('admin.suppliers.*') ? 'on' : '' }}">Pemasok</a>
           <a href="{{ route('admin.employees.index') }}" class="{{ request()->routeIs('admin.employees.*') ? 'on' : '' }}">Karyawan</a>
           <a href="{{ route('admin.applications.index') }}" class="{{ request()->routeIs('admin.applications.*') ? 'on' : '' }}">Lamaran</a>

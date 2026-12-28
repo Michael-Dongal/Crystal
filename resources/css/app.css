@@ -122,3 +122,16 @@ nav form{margin:0}
 .vacancy{margin-top:24px}
 .tbl select{font:inherit;min-height:44px;padding:6px 8px}
 @media (max-width:900px){.careers{grid-template-columns:1fr}}
+
+/* ---- Admin panel ---- */
+.admin{display:flex;flex-wrap:wrap;min-height:100vh}
+.side{flex:1 0 220px;max-width:240px;background:var(--ink);color:#fff;padding:24px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.side nav{display:flex;flex-direction:column;gap:4px;width:100%;margin-top:16px}
+.side nav a,.side nav button{display:block;width:100%;text-align:left;padding:10px 12px;font:inherit;font-weight:600;color:#fff;background:none;border:0;text-decoration:none;cursor:pointer}
+.side nav a.on{background:#fff;color:var(--ink)}
+.content{flex:999 1 560px;min-width:0;padding:32px}
+.form.wide{max-width:none}
+.variant{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;align-items:end;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:12px}
+.variant label{margin:0}
+.photos{display:flex;flex-wrap:wrap;gap:16px}
+@media (max-width:800px){.side{max-width:none}}

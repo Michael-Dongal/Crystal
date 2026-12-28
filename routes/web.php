@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminProductController;
 use App\Http\Controllers\ApplicationController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CareerController;
@@ -21,6 +22,8 @@ Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
 Route::prefix('admin')->name('admin.')->middleware(['auth', AdminOnly::class])->group(function () {
+    Route::get('/', fn () => redirect()->route('admin.products.index'))->name('home');
+    Route::resource('products', AdminProductController::class)->except('show');
     Route::resource('suppliers', SupplierController::class)->except('show');
     Route::resource('employees', EmployeeController::class)->except('show');
     Route::get('applications/{application}/cv', [ApplicationController::class, 'cv'])->name('applications.cv');

@@ -17,7 +17,7 @@ class AuthController extends Controller
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
 
-            return redirect()->intended(route('admin.employees.index'));
+            return redirect()->intended(route('admin.products.index'));
         }
 
         return back()->withErrors(['email' => 'Email atau kata sandi salah.'])
