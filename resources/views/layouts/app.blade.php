@@ -19,7 +19,7 @@
       </a>
       <nav aria-label="Menu utama">
         <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'on' : '' }}">Beranda</a>
-        <a href="{{ route('home') }}#produk">Produk</a>
+        <a href="{{ route('products.index') }}" class="{{ request()->routeIs('products.*') ? 'on' : '' }}">Produk</a>
         <a href="{{ route('home') }}#pemasok">Pemasok</a>
         <a href="{{ route('home') }}#karier">Karier</a>
       </nav>

@@ -4,21 +4,12 @@
 @section('view', 'beranda')
 
 @section('content')
-@php
-  // Sample data. Later this comes from the database.
-  $products = [
-        ['Wadah thinwall', '3 ukuran', 'Tersedia', 'ok'],
-        ['Gelas kertas', '2 ukuran', 'Stok menipis', 'low'],
-        ['Baki makanan', '4 ukuran', 'Tersedia', 'ok'],
-        ['Kantong plastik', '3 ukuran', 'Stok habis', 'out'],
-      ];
-@endphp
 <section class="wrap hero">
   <div>
     <h1>Kemasan dan kebutuhan harian, sesuai ukuran yang Anda perlukan</h1>
     <p class="lead">Lihat produk kami dan cek ketersediaannya. Belanja langsung di toko, atau tanyakan lewat WhatsApp.</p>
     <div class="actions">
-      <a class="btn solid" href="#produk">Lihat produk</a>
+      <a class="btn solid" href="{{ route('products.index') }}">Lihat produk</a>
       <a class="btn wa" data-wa href="#">Tanya via WhatsApp</a>
     </div>
   </div>
@@ -29,15 +20,13 @@
   <div class="wrap">
     <h2>Produk unggulan</h2>
     <div class="grid">
-      @foreach ($products as [$name, $sizes, $stock, $class])
-        <article class="card">
-          <div class="box photo">FOTO PRODUK</div>
-          <h3>{{ $name }}</h3>
-          <p>{{ $sizes }}</p>
-          <span class="badge {{ $class }}">{{ $stock }}</span>
-        </article>
-      @endforeach
+      @forelse ($products as $product)
+        @include('products._card')
+      @empty
+        <p>Belum ada produk.</p>
+      @endforelse
     </div>
+    <p><a href="{{ route('products.index') }}">Lihat semua produk →</a></p>
   </div>
 </section>
 
