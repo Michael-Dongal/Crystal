@@ -14,9 +14,9 @@
     <span class="name">Crystal</span>
     <nav aria-label="Menu admin">
       <a href="{{ route('admin.products.index') }}" class="{{ request()->routeIs('admin.products.*') ? 'on' : '' }}">Produk</a>
-      {{-- Empty links for now --}}
-      <a href="#">Karyawan</a>
-      <a href="#">Pemasok</a>
+      <a href="{{ route('admin.employees.index') }}" class="{{ request()->routeIs('admin.employees.*') ? 'on' : '' }}">Karyawan</a>
+      <a href="{{ route('admin.suppliers.index') }}" class="{{ request()->routeIs('admin.suppliers.*') ? 'on' : '' }}">Pemasok</a>
+      <a href="{{ route('admin.applications.index') }}" class="{{ request()->routeIs('admin.applications.*') ? 'on' : '' }}">Lamaran</a>
       <a href="{{ route('home') }}">Lihat situs</a>
       <form method="POST" action="{{ route('logout') }}">
         @csrf

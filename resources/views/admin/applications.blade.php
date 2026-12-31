@@ -1,9 +1,8 @@
-@extends('layouts.app')
+@extends('layouts.admin')
 
 @section('title', 'Lamaran – Admin Crystal')
 
 @section('content')
-<section class="wrap section">
   <h1>Lamaran</h1>
 
   @if (session('status')) <p class="flash" role="status">{{ session('status') }}</p> @endif
@@ -51,5 +50,4 @@
   </div>
 
   <div class="pager">{{ $applications->links() }}</div>
-</section>
 @endsection

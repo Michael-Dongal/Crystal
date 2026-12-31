@@ -1,9 +1,8 @@
-@extends('layouts.app')
+@extends('layouts.admin')
 
 @section('title', 'Pemasok – Admin Crystal')
 
 @section('content')
-<section class="wrap section">
   <div class="toolbar">
     <h1>Pemasok</h1>
     <a class="btn solid" href="{{ route('admin.suppliers.create') }}">Tambah pemasok</a>
@@ -44,5 +43,4 @@
   </div>
 
   <div class="pager">{{ $suppliers->links() }}</div>
-</section>
 @endsection

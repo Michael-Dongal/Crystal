@@ -1,9 +1,8 @@
-@extends('layouts.app')
+@extends('layouts.admin')
 
 @section('title', 'Pemasok – Admin Crystal')
 
 @section('content')
-<section class="wrap section">
   <h1>{{ $supplier->exists ? 'Ubah pemasok' : 'Tambah pemasok' }}</h1>
 
   <form class="form" method="POST" action="{{ $supplier->exists ? route('admin.suppliers.update', $supplier) : route('admin.suppliers.store') }}">
@@ -45,5 +44,4 @@
       <a href="{{ route('admin.suppliers.index') }}">Batal</a>
     </div>
   </form>
-</section>
 @endsection

@@ -1,9 +1,8 @@
-@extends('layouts.app')
+@extends('layouts.admin')
 
 @section('title', 'Karyawan – Admin Crystal')
 
 @section('content')
-<section class="wrap section">
   <h1>{{ $employee->exists ? 'Ubah karyawan' : 'Tambah karyawan' }}</h1>
 
   <form class="form" method="POST" enctype="multipart/form-data" action="{{ $employee->exists ? route('admin.employees.update', $employee) : route('admin.employees.store') }}">
@@ -55,5 +54,4 @@
       <a href="{{ route('admin.employees.index') }}">Batal</a>
     </div>
   </form>
-</section>
 @endsection
