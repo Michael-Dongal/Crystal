@@ -34,7 +34,7 @@
           @foreach ($product->variants as $variant)
             @php
               [$label, $class] = \App\Models\ProductVariant::stockStatus((int) $variant->stock);
-              $title = trim($variant->size->name . ' ' . $variant->color);
+              $title = trim($variant->size->name . ' ' . $variant->variant_name . ' ' . $variant->color);
             @endphp
             <button type="button" class="size" aria-pressed="false"
               data-price="{{ $variant->priceLabel() }}"

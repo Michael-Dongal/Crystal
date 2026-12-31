@@ -9,12 +9,11 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('applicants', function (Blueprint $table) {
-            $table->id();
+            $table->increments('applicant_id');
             $table->string('full_name', 150);
             $table->string('email', 150);
             $table->string('phone', 30);
-            $table->string('resume_path');
-            $table->timestamps();
+            $table->string('resume_path', 255);
         });
     }
 

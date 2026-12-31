@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Application;
 use App\Models\Employee;
 use App\Models\Position;
 use Illuminate\Http\Request;
@@ -23,9 +24,29 @@ class EmployeeController extends Controller
         return view('admin.employees.index', compact('employees', 'search'));
     }
 
-    public function create()
+    // ?application=ID pre-fills the form when hiring an accepted applicant
+    public function create(Request $request)
     {
-        return $this->form(new Employee(['status' => 'active']));
+        $employee = new Employee(['status' => 'active']);
+
+        $application = Application::with(['applicant', 'vacancy.position'])
+            ->where('status', 'accepted')
+            ->doesntHave('employee')
+            ->find($request->integer('application'));
+
+        if ($application) {
+            $employee->fill([
+                'application_id' => $application->application_id,
+                'position_id' => $application->vacancy->position_id,
+                'full_name' => $application->applicant->full_name,
+                'email' => $application->applicant->email,
+                'phone' => $application->applicant->phone,
+                'hire_date' => today(),
+                'salary' => $application->vacancy->position->base_salary,
+            ]);
+        }
+
+        return $this->form($employee);
     }
 
     public function store(Request $request)
@@ -77,15 +98,24 @@ class EmployeeController extends Controller
     {
         $positions = Position::orderBy('title')->get();
 
-        return view('admin.employees.form', compact('employee', 'positions'));
+        // Accepted applications that are not yet linked to another employee
+        $applications = Application::with('applicant')
+            ->where('status', 'accepted')
+            ->where(fn ($q) => $q->doesntHave('employee')
+                ->orWhere('application_id', $employee->application_id))
+            ->get();
+
+        return view('admin.employees.form', compact('employee', 'positions', 'applications'));
     }
 
     private function validated(Request $request, Employee $employee): array
     {
         return $request->validate([
-            'position_id' => 'required|exists:positions,id',
+            'position_id' => 'required|exists:positions,position_id',
+            'application_id' => ['nullable', Rule::exists('applications', 'application_id')->where('status', 'accepted'),
+                Rule::unique('employees')->ignore($employee)],
             'full_name' => 'required|string|max:150',
-            'email' => ['nullable', 'email', 'max:150', Rule::unique('employees')->ignore($employee->id)],
+            'email' => ['nullable', 'email', 'max:150', Rule::unique('employees')->ignore($employee)],
             'phone' => 'nullable|string|max:30',
             'hire_date' => 'required|date',
             'salary' => 'required|numeric|min:0|max:9999999999',
@@ -97,6 +127,7 @@ class EmployeeController extends Controller
             'hire_date.required' => 'Isi tanggal masuk.',
             'salary.required' => 'Isi gaji.',
             'email.unique' => 'Email ini sudah dipakai.',
+            'application_id.unique' => 'Lamaran ini sudah terhubung ke karyawan lain.',
             'photo.image' => 'Foto harus berupa JPG, PNG, atau WebP.',
             'photo.max' => 'Ukuran foto maksimal 2 MB.',
         ]);

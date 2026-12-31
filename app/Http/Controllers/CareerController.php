@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Applicant;
 use App\Models\JobVacancy;
+use App\Models\Notification;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -21,7 +22,7 @@ class CareerController extends Controller
     public function store(Request $request)
     {
         $data = $request->validate([
-            'vacancy_id' => ['required', Rule::in(JobVacancy::open()->pluck('id'))],
+            'vacancy_id' => ['required', Rule::in(JobVacancy::open()->pluck('vacancy_id'))],
             'full_name' => 'required|string|max:150',
             'email' => 'required|email|max:150',
             'phone' => ['required', 'string', 'max:30', 'regex:/^\+?[0-9 \-]{8,}$/'],
@@ -56,6 +57,7 @@ class CareerController extends Controller
                     'vacancy_id' => $data['vacancy_id'],
                     'applied_date' => today(),
                 ]);
+                Notification::sendToAdmins('application', 'Lamaran baru dari ' . $applicant->full_name . '.');
             });
         } catch (\Throwable $e) {
             Storage::disk('local')->delete($path);

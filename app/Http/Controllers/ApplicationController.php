@@ -15,9 +15,9 @@ class ApplicationController extends Controller
     {
         $search = $request->string('search')->trim()->toString();
 
-        $applications = Application::with(['applicant', 'vacancy.position'])
+        $applications = Application::with(['applicant', 'vacancy.position', 'employee'])
             ->whereHas('applicant', fn ($q) => $q->where('full_name', 'like', '%' . $search . '%'))
-            ->latest('id')
+            ->latest('application_id')
             ->paginate(10)
             ->withQueryString();
 
@@ -29,7 +29,7 @@ class ApplicationController extends Controller
         $path = $application->applicant->resume_path;
         abort_unless(Storage::disk('local')->exists($path), 404);
 
-        $name = 'CV-' . (Str::slug($application->applicant->full_name) ?: $application->id) . '.pdf';
+        $name = 'CV-' . (Str::slug($application->applicant->full_name) ?: $application->application_id) . '.pdf';
 
         return Storage::disk('local')->download($path, $name);
     }

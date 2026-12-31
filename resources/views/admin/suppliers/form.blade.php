@@ -30,10 +30,10 @@
 
     <fieldset>
       <legend>Produk yang dipasok</legend>
-      @php $selected = old('_token') ? old('products', []) : $supplier->products->pluck('id')->all(); @endphp
+      @php $selected = old('_token') ? old('products', []) : $supplier->products->pluck('product_id')->all(); @endphp
       @foreach ($products as $product)
         <label class="check">
-          <input type="checkbox" name="products[]" value="{{ $product->id }}" @checked(in_array($product->id, $selected))>
+          <input type="checkbox" name="products[]" value="{{ $product->product_id }}" @checked(in_array($product->product_id, $selected))>
           {{ $product->name }}
         </label>
       @endforeach

@@ -13,7 +13,7 @@ class ProductController extends Controller
     {
         $products = Product::with(['variants', 'images'])
             ->where('is_active', true)
-            ->latest('id')
+            ->latest('product_id')
             ->take(4)
             ->get();
 

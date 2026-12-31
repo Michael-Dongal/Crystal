@@ -18,21 +18,12 @@
         <span class="name">Crystal</span>
       </a>
       <nav aria-label="Menu utama">
+        <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'on' : '' }}">Beranda</a>
+        <a href="{{ route('products.index') }}" class="{{ request()->routeIs('products.*') ? 'on' : '' }}">Produk</a>
+        <a href="{{ route('home') }}#pemasok">Pemasok</a>
+        <a href="{{ route('careers') }}" class="{{ request()->routeIs('careers') ? 'on' : '' }}">Karier</a>
         @auth
-          <a href="{{ route('home') }}">Lihat situs</a>
-          <a href="{{ route('admin.products.index') }}">Produk</a>
-          <a href="{{ route('admin.suppliers.index') }}" class="{{ request()->routeIs('admin.suppliers.*') ? 'on' : '' }}">Pemasok</a>
-          <a href="{{ route('admin.employees.index') }}" class="{{ request()->routeIs('admin.employees.*') ? 'on' : '' }}">Karyawan</a>
-          <a href="{{ route('admin.applications.index') }}" class="{{ request()->routeIs('admin.applications.*') ? 'on' : '' }}">Lamaran</a>
-          <form method="POST" action="{{ route('logout') }}">
-            @csrf
-            <button class="navbtn" type="submit">Keluar</button>
-          </form>
-        @else
-          <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'on' : '' }}">Beranda</a>
-          <a href="{{ route('products.index') }}" class="{{ request()->routeIs('products.*') ? 'on' : '' }}">Produk</a>
-          <a href="{{ route('home') }}#pemasok">Pemasok</a>
-          <a href="{{ route('careers') }}" class="{{ request()->routeIs('careers') ? 'on' : '' }}">Karier</a>
+          <a href="{{ route('admin.products.index') }}">Panel admin</a>
         @endauth
       </nav>
     </div>

@@ -9,14 +9,15 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('job_vacancies', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('position_id')->constrained()->restrictOnDelete();
-            $table->foreignId('user_id')->nullable()->constrained()->nullOnDelete();
+            $table->increments('vacancy_id');
+            $table->unsignedInteger('position_id');
+            $table->foreign('position_id')->references('position_id')->on('positions')->restrictOnDelete();
+            $table->unsignedInteger('user_id');
+            $table->foreign('user_id')->references('user_id')->on('users')->restrictOnDelete();
             $table->text('description');
             $table->date('posted_date');
             $table->date('closing_date')->nullable();
             $table->string('status', 20)->default('open');
-            $table->timestamps();
         });
     }
 

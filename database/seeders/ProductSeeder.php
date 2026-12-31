@@ -25,14 +25,14 @@ class ProductSeeder extends Seeder
             $category = Category::firstOrCreate(['name' => $categoryName]);
             $product = Product::firstOrCreate(
                 ['name' => $name],
-                ['category_id' => $category->id, 'description' => 'Deskripsi contoh.']
+                ['category_id' => $category->category_id, 'description' => 'Deskripsi contoh.']
             );
 
             foreach ($variants as $i => [$sizeName, $price, $stock]) {
                 $size = Size::firstOrCreate(['name' => $sizeName]);
                 ProductVariant::firstOrCreate(
                     ['sku' => $prefix . '-' . ($i + 1)],
-                    ['product_id' => $product->id, 'size_id' => $size->id, 'price' => $price, 'stock' => $stock]
+                    ['product_id' => $product->product_id, 'size_id' => $size->size_id, 'price' => $price, 'stock' => $stock]
                 );
             }
         }

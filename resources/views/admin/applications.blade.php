@@ -35,6 +35,11 @@
             <td>
               <div class="acts">
                 <a class="btn" href="{{ route('admin.applications.cv', $application) }}">Unduh CV</a>
+                @if (in_array($application->status, ['new', 'reviewed', 'interview']))
+                  <a class="btn" href="{{ route('admin.interviews.create', ['application' => $application->application_id]) }}">Jadwalkan</a>
+                @elseif ($application->status === 'accepted' && ! $application->employee)
+                  <a class="btn solid" href="{{ route('admin.employees.create', ['application' => $application->application_id]) }}">Jadikan karyawan</a>
+                @endif
                 <form method="POST" action="{{ route('admin.applications.destroy', $application) }}" onsubmit="return confirm('Hapus lamaran ini?')">
                   @csrf @method('DELETE')
                   <button class="btn danger" type="submit">Hapus</button>

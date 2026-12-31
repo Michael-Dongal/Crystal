@@ -9,12 +9,12 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('products', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('category_id')->constrained()->restrictOnDelete();
+            $table->increments('product_id');
+            $table->unsignedInteger('category_id');
+            $table->foreign('category_id')->references('category_id')->on('categories')->restrictOnDelete();
             $table->string('name', 150);
             $table->text('description')->nullable();
             $table->boolean('is_active')->default(true);
-            $table->timestamps();
         });
     }
 

@@ -13,6 +13,14 @@
       <div class="err">@foreach ($errors->all() as $error) <p>{{ $error }}</p> @endforeach</div>
     @endif
 
+    <label for="application_id">Dari lamaran (opsional)</label>
+    <select id="application_id" name="application_id">
+      <option value="">Tidak ada</option>
+      @foreach ($applications as $application)
+        <option value="{{ $application->application_id }}" @selected(old('application_id', $employee->application_id) == $application->application_id)>{{ $application->applicant->full_name }}</option>
+      @endforeach
+    </select>
+
     <label for="full_name">Nama lengkap</label>
     <input id="full_name" type="text" name="full_name" value="{{ old('full_name', $employee->full_name) }}" required>
 
@@ -20,7 +28,7 @@
     <select id="position_id" name="position_id" required>
       <option value="">Pilih posisi</option>
       @foreach ($positions as $position)
-        <option value="{{ $position->id }}" @selected(old('position_id', $employee->position_id) == $position->id)>{{ $position->title }}</option>
+        <option value="{{ $position->position_id }}" @selected(old('position_id', $employee->position_id) == $position->position_id)>{{ $position->title }}</option>
       @endforeach
     </select>
 

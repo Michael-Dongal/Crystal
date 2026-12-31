@@ -9,10 +9,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('sizes', function (Blueprint $table) {
-            $table->id();
+            $table->increments('size_id');
             $table->string('name', 50);
             $table->string('description', 100)->nullable();
-            $table->timestamps();
         });
     }
 

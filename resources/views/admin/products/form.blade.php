@@ -7,7 +7,7 @@
 
   @php
     $rows = old('variants', $product->variants->map(fn ($v) => [
-        'id' => $v->id, 'size' => $v->size->name, 'color' => $v->color,
+        'id' => $v->variant_id, 'size' => $v->size->name, 'variant_name' => $v->variant_name, 'color' => $v->color,
         'sku' => $v->sku, 'price' => $v->price, 'stock' => $v->stock,
     ])->all());
     if (! $rows) { $rows = [[]]; }
@@ -55,7 +55,7 @@
         @foreach ($product->images as $image)
           <label class="check">
             <img class="thumb" src="{{ asset('storage/' . $image->image_url) }}" alt="Foto produk">
-            <input type="checkbox" name="remove_images[]" value="{{ $image->id }}"> Hapus
+            <input type="checkbox" name="remove_images[]" value="{{ $image->image_id }}"> Hapus
           </label>
         @endforeach
       </div>

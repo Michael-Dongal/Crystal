@@ -6,11 +6,14 @@ use Illuminate\Database\Eloquent\Model;
 
 class Supplier extends Model
 {
+    public $timestamps = false;
+    protected $primaryKey = 'supplier_id';
+
     protected $fillable = ['name', 'contact_person', 'email', 'phone', 'address'];
 
     public function products()
     {
-        return $this->belongsToMany(Product::class);
+        return $this->belongsToMany(Product::class, 'product_supplier', 'supplier_id', 'product_id');
     }
 
     // wa.me needs digits only, with the country code (0812... becomes 62812...)

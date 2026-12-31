@@ -72,7 +72,7 @@ class SupplierController extends Controller
             'phone' => 'required|string|max:30',
             'address' => 'nullable|string',
             'products' => 'array',
-            'products.*' => 'exists:products,id',
+            'products.*' => 'exists:products,product_id',
         ], [
             'name.required' => 'Isi nama pemasok.',
             'phone.required' => 'Isi nomor WhatsApp.',

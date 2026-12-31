@@ -12,7 +12,7 @@
     <select name="category" aria-label="Kategori">
       <option value="">Semua kategori</option>
       @foreach ($categories as $category)
-        <option value="{{ $category->id }}" @selected($categoryId === $category->id)>{{ $category->name }}</option>
+        <option value="{{ $category->category_id }}" @selected($categoryId === $category->category_id)>{{ $category->name }}</option>
       @endforeach
     </select>
     <button class="btn solid" type="submit">Cari</button>

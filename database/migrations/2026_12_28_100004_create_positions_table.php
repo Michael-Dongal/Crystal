@@ -9,10 +9,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('positions', function (Blueprint $table) {
-            $table->id();
+            $table->increments('position_id');
             $table->string('title', 100);
-            $table->decimal('base_salary', 12, 2)->default(0);
-            $table->timestamps();
+            $table->decimal('base_salary', 12, 2);
         });
     }
 

@@ -6,11 +6,19 @@ use Illuminate\Database\Eloquent\Model;
 
 class JobVacancy extends Model
 {
+    public const STATUSES = ['open' => 'Dibuka', 'closed' => 'Ditutup'];
+
+    public $timestamps = false;
+    protected $primaryKey = 'vacancy_id';
+
     protected $fillable = ['position_id', 'user_id', 'description', 'posted_date', 'closing_date', 'status'];
 
     protected function casts(): array
     {
-        return ['posted_date' => 'date', 'closing_date' => 'date'];
+        return [
+            'posted_date' => 'date',
+            'closing_date' => 'date',
+        ];
     }
 
     // Vacancies that still accept applications
@@ -23,7 +31,12 @@ class JobVacancy extends Model
 
     public function position()
     {
-        return $this->belongsTo(Position::class);
+        return $this->belongsTo(Position::class, 'position_id');
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'user_id');
     }
 
     public function applications()

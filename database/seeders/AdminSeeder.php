@@ -17,7 +17,6 @@ class AdminSeeder extends Seeder
         $user = User::firstOrNew(['email' => 'admin@crystal.test']);
         $user->name = 'Admin';
         $user->password = 'crystal12345'; // hashed automatically
-        $user->role = 'admin';
         $user->save();
 
         $this->command->info('Admin ready: admin@crystal.test');

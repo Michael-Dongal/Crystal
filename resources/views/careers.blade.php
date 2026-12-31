@@ -37,7 +37,7 @@
         <select id="vacancy_id" name="vacancy_id" required>
           <option value="">Pilih posisi</option>
           @foreach ($vacancies as $vacancy)
-            <option value="{{ $vacancy->id }}" @selected(old('vacancy_id') == $vacancy->id)>{{ $vacancy->position->title }}</option>
+            <option value="{{ $vacancy->vacancy_id }}" @selected(old('vacancy_id') == $vacancy->vacancy_id)>{{ $vacancy->position->title }}</option>
           @endforeach
         </select>
 

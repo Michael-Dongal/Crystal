@@ -82,7 +82,7 @@ class AdminProductController extends Controller
                 $category = Category::firstOrCreate(['name' => trim($data['category'])]);
 
                 $product->fill([
-                    'category_id' => $category->id,
+                    'category_id' => $category->category_id,
                     'name' => $data['name'],
                     'description' => $data['description'] ?? null,
                     'is_active' => ! empty($data['is_active']),
@@ -90,12 +90,13 @@ class AdminProductController extends Controller
 
                 // Delete variants that were removed from the form
                 $keep = array_filter(array_column($data['variants'], 'id'));
-                $product->variants()->whereNotIn('id', $keep)->delete();
+                $product->variants()->whereNotIn('variant_id', $keep)->delete();
 
                 foreach ($data['variants'] as $row) {
                     $size = Size::firstOrCreate(['name' => trim($row['size'])]);
                     $values = [
-                        'size_id' => $size->id,
+                        'size_id' => $size->size_id,
+                        'variant_name' => $row['variant_name'] ?? null,
                         'color' => $row['color'] ?? null,
                         'sku' => $row['sku'],
                         'price' => $row['price'],
@@ -109,7 +110,7 @@ class AdminProductController extends Controller
                     }
                 }
 
-                $removed = $product->images()->whereIn('id', $data['remove_images'] ?? [])->get();
+                $removed = $product->images()->whereIn('image_id', $data['remove_images'] ?? [])->get();
                 $removedFiles = $removed->pluck('image_url')->all();
                 $removed->each->delete();
 
@@ -144,10 +145,11 @@ class AdminProductController extends Controller
 
         foreach ((array) $request->input('variants', []) as $key => $row) {
             $id = $row['id'] ?? null;
-            $rules["variants.$key.id"] = ['nullable', Rule::exists('product_variants', 'id')->where('product_id', $product->id)];
+            $rules["variants.$key.id"] = ['nullable', Rule::exists('product_variants', 'variant_id')->where('product_id', $product->product_id)];
             $rules["variants.$key.size"] = 'required|string|max:50';
             $rules["variants.$key.color"] = 'nullable|string|max:50';
-            $rules["variants.$key.sku"] = ['required', 'string', 'max:50', 'distinct', Rule::unique('product_variants', 'sku')->ignore($id)];
+            $rules["variants.$key.sku"] = ['required', 'string', 'max:50', 'distinct', Rule::unique('product_variants', 'sku')->ignore($id, 'variant_id')];
+            $rules["variants.$key.variant_name"] = 'nullable|string|max:100';
             $rules["variants.$key.price"] = 'required|numeric|min:0|max:9999999999';
             $rules["variants.$key.stock"] = 'required|integer|min:0|max:1000000';
         }
